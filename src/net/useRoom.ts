@@ -5,7 +5,7 @@
  * room, wait in the lobby or join, then connect the game and presence.
  * Everything is undone when the page goes away.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from 'react-redux';
 import type { AppStore } from '../data/createStore';
 import { leftRoom, opponentPresence } from '../data/netSlice';
@@ -42,9 +42,6 @@ export const useRoom = ( code: string, deps: RoomDeps ) => {
 		kind: 'loading',
 	} );
 	const [ attempt, setAttempt ] = useState( 0 );
-	
-	// const depsRef = useRef( deps );
-	// depsRef.current = deps;
 
 	useEffect( () => {
 		let live = true;

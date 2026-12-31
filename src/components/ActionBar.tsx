@@ -1,6 +1,5 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { offerDouble, resign, undoStep } from '../data/gameSlice';
@@ -12,7 +11,6 @@ import { getEngine } from '../engine';
 import { Button } from './primitives/Button';
 import { Dialog } from './primitives/Dialog';
 import { selectCubeAllowed } from '../data/selectors';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
 
 /** The actions of the player to move: roll, double, undo, resign. */
 export const ActionBar = ( { extra }: { extra?: React.ReactNode } ) => {

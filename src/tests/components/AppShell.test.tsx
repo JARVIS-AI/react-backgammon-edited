@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
@@ -10,7 +11,7 @@ import { newGame } from '../../data/gameSlice';
 
 let pathname = '/';
 vi.mock('../../i18n/navigation', () => ({
-	Link: ({ href, children, ...rest }: { href: string; children: unknown }) => (
+	Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
 		<a href={href} {...rest}>
 			{children}
 		</a>

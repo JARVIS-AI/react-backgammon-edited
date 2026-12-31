@@ -173,3 +173,14 @@ test( 'the computer answers with its own move', async ( { page } ) => {
 	}
 	expect( await darkMoved() ).not.toBe( startDark );
 } );
+
+test( 'switching the language keeps the game in play', async ( { page } ) => {
+	await startLocalGame( page );
+	await lightPlays53( page );
+	const before = await game( page );
+	await page.getByRole( 'button', { name: 'FA', exact: true } ).click();
+	await page.waitForURL( '**/fa/game' );
+	await expect( page.locator( 'html' ) ).toHaveAttribute( 'dir', 'rtl' );
+	await expect( page.getByRole( 'group', { name: 'Backgammon board' } ) ).toBeVisible();
+	expect( await game( page ) ).toEqual( before );
+} );

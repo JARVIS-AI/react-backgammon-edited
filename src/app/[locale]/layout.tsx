@@ -7,10 +7,10 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AppShell } from '../../components/AppShell';
+import { InlineScript } from '../../components/InlineScript';
 import { Providers } from '../providers';
 import { isRtl, locales, type Locale } from '../../i18n/config';
 import '../../styles/globals.css';
-import Script from 'next/script';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const fraunces = Fraunces({
@@ -64,6 +64,11 @@ export const metadata: Metadata = {
     'Backgammon and Dutch Triktrak, locally, against the AI or online.',
 };
 
+/**
+ * Runs before the first paint so a saved light or dark choice applies
+ * without a flash. AppShell keeps it in sync afterwards. Not next/script,
+ * which waits for the app bundles.
+ */
 const THEME_SCRIPT = `try{var t=localStorage.getItem('backgammon-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 
 export function generateStaticParams() {
@@ -93,7 +98,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        <Script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <InlineScript html={THEME_SCRIPT} />
       </head>
       <body>
         <Providers>

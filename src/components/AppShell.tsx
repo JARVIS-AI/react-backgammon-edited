@@ -1,7 +1,13 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+	type ReactNode,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from '../data/store';
 import { setTheme, type Theme } from '../data/uiSlice';
@@ -92,7 +98,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
 		}
 	}, [theme]);
 
-	const closeAbout = () => {
+	const closeAbout = useCallback(() => {
 		if (isClosing || !aboutOpen) return;
 		setIsClosing(true);
 		closeTimeoutRef.current = window.setTimeout(() => {
@@ -100,7 +106,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
 			setIsClosing(false);
 			closeTimeoutRef.current = null;
 		}, 180);
-	};
+	}, [aboutOpen, isClosing]);
 
 	useEffect(() => {
 		if (!aboutOpen) return;
@@ -109,7 +115,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
 		};
 		window.addEventListener('keydown', onKeyDown);
 		return () => window.removeEventListener('keydown', onKeyDown);
-	}, [aboutOpen, isClosing]);
+	}, [aboutOpen, closeAbout]);
 
 	const openAbout = () => {
 		if (closeTimeoutRef.current) {

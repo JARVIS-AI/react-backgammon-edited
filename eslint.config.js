@@ -18,7 +18,7 @@ export default tseslint.config(
 		rules: {
 			'react-refresh/only-export-components': [
 				'warn',
-				{ allowConstantExport: true, allowExportNames: [ 'metadata' ] },
+				{ allowConstantExport: true, allowExportNames: [ 'metadata', 'generateStaticParams' ] },
 			],
 			'@typescript-eslint/no-explicit-any': 'off',
 		},

@@ -5,5 +5,5 @@ packages:
 # Native builds Next.js can do without (image optimisation, file watching).
 allowBuilds:
   "@parcel/watcher": false
-  '@swc/core': set this to true or false
+  '@swc/core': false
   sharp: false
