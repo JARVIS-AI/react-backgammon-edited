@@ -1,13 +1,14 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { RoomView } from '../server/rooms';
 import { Button } from './primitives/Button';
-import { VARIANT_NAME } from '../ui/variantName';
 
+/** Translation key per refusal of the server. */
 const REFUSALS: Record< string, string > = {
-	ROOM_FULL: 'Someone else took the seat just now.',
-	ROOM_NOT_FOUND: 'This room no longer exists.',
+	ROOM_FULL: 'errors.full',
+	ROOM_NOT_FOUND: 'errors.notFound',
 };
 
 /** A friend's invitation: enter a name and take the free seat. */
@@ -18,22 +19,25 @@ export const JoinRoom = ( {
 	room: RoomView;
 	onJoin: ( name: string ) => Promise< void >;
 } ) => {
-	const [ name, setName ] = useState( 'Dark' );
+	const t = useTranslations( 'Room.join' );
+	const games = useTranslations( 'AppShell.variants' );
+	const defaultName = useTranslations( 'StartScreen' )( 'defaultDarkName' );
+	const [ name, setName ] = useState( defaultName );
 	const [ busy, setBusy ] = useState( false );
 	const [ error, setError ] = useState< string | null >( null );
-	const points =
-		room.matchTarget === 1 ? '1 point' : `${ room.matchTarget } points`;
 
 	const submit = async ( event: React.FormEvent ) => {
 		event.preventDefault();
 		setBusy( true );
 		setError( null );
 		try {
-			await onJoin( name.trim() || 'Dark' );
+			await onJoin( name.trim() || defaultName );
 		} catch ( e ) {
 			setError(
-				REFUSALS[ ( e as { code?: string } ).code ?? '' ] ??
-					'Joining did not work. Please try again.'
+				t(
+					REFUSALS[ ( e as { code?: string } ).code ?? '' ] ??
+						'errors.failed'
+				)
 			);
 			setBusy( false );
 		}
@@ -45,18 +49,22 @@ export const JoinRoom = ( {
 			className="mx-auto w-full max-w-md rounded-card border border-line bg-surface p-6 shadow-raised"
 		>
 			<h1 className="mb-1 font-display text-2xl font-semibold">
-				{ room.hostName } invites you to{ ' ' }
-				{ VARIANT_NAME[ room.variant ] }
+				{ t( 'title', {
+					host: room.hostName,
+					game: games( room.variant ),
+				} ) }
 			</h1>
 			<p className="mb-5 text-sm text-muted">
-				Match to { points }. { room.hostName } plays Light, you play
-				Dark.
+				{ t( 'body', {
+					points: room.matchTarget,
+					host: room.hostName,
+				} ) }
 			</p>
 			<label
 				htmlFor="join-name"
 				className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted"
 			>
-				Your name
+				{ t( 'nameLabel' ) }
 			</label>
 			<input
 				id="join-name"
@@ -76,7 +84,7 @@ export const JoinRoom = ( {
 				className="min-h-11 w-full"
 				disabled={ busy }
 			>
-				{ busy ? 'Joining…' : 'Join game' }
+				{ busy ? t( 'joining' ) : t( 'submit' ) }
 			</Button>
 		</form>
 	);

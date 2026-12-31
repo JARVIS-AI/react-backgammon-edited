@@ -1,5 +1,6 @@
 'use client';
 
+import { useFormatter, useTranslations } from 'next-intl';
 import { useId, useMemo, type PointerEvent as ReactPointerEvent } from 'react';
 import type { Checker, Player } from '../../engine/types';
 import { PlayerType } from '../../types/PlayerType';
@@ -108,13 +109,6 @@ const layout = ( checkers: Checker[], g: Geometry ): Placed[] => {
 	return placed;
 };
 
-const pointLabel = ( lane: number, checkers: Checker[] ) => {
-	const here = checkers.filter( ( c ) => c.lane === lane );
-	if ( here.length === 0 ) return `Point ${ lane }, empty`;
-	const colour = COLOUR_NAME[ here[ 0 ].player ];
-	return `Point ${ lane }, ${ here.length } ${ colour } checker${ here.length === 1 ? '' : 's' }`;
-};
-
 /** Area that accepts a click when the lane is a legal landing point. */
 const targetRect = ( lane: number, g: Geometry ): Rect => {
 	if ( lane === 0 ) return g.trayRect( PlayerType.PLAYER_TWO );
@@ -137,6 +131,16 @@ export const BoardSvg = ( {
 	onColumnClick,
 	className = 'block h-auto w-full',
 }: BoardSvgProps ) => {
+	const t = useTranslations( 'Game.board' );
+	const format = useFormatter();
+	const pointLabel = ( lane: number ) => {
+		const here = checkers.filter( ( c ) => c.lane === lane );
+		if ( here.length === 0 ) return t( 'emptyPoint', { lane } );
+		const colour = COLOUR_NAME[ here[ 0 ].player ];
+		return t( 'point', { lane, count: here.length, colour } );
+	};
+	const targetLabel = ( lane: number ) =>
+		targetLabels[ lane ] ?? t( 'moveToLane', { lane } );
 	const g = useMemo( () => makeGeometry( height ), [ height ] );
 	const { VIEWBOX } = g;
 	const activate = ( event: React.KeyboardEvent, action: () => void ) => {
@@ -153,7 +157,7 @@ export const BoardSvg = ( {
 			ref={ svgRef }
 			viewBox={ `0 0 ${ VIEWBOX.w } ${ VIEWBOX.h }` }
 			role="group"
-			aria-label="Backgammon board"
+			aria-label={ t( 'label' ) }
 			className={ `${ className } touch-none select-none` }
 		>
 			<defs>
@@ -250,7 +254,7 @@ export const BoardSvg = ( {
 					key={ lane }
 					data-point={ lane }
 					role="img"
-					aria-label={ pointLabel( lane, checkers ) }
+					aria-label={ pointLabel( lane ) }
 					points={ g.pointPolygon( lane ) }
 					fill={
 						lane % 2 === 0
@@ -289,18 +293,14 @@ export const BoardSvg = ( {
 						data-target={ lane }
 						role="button"
 						tabIndex={ 0 }
-						aria-label={
-							targetLabels[ lane ] ?? `Move to lane ${ lane }`
-						}
+						aria-label={ targetLabel( lane ) }
 						className="cursor-pointer"
 						onClick={ () => onLaneClick( lane ) }
 						onKeyDown={ ( e ) =>
 							activate( e, () => onLaneClick( lane ) )
 						}
 					>
-						<title>
-							{ targetLabels[ lane ] ?? `Move to lane ${ lane }` }
-						</title>
+						<title>{ targetLabel( lane ) }</title>
 						{ lane >= 1 && lane <= 24 ? (
 							<polygon
 								points={ g.pointPolygon( lane ) }
@@ -358,11 +358,17 @@ export const BoardSvg = ( {
 								? {
 										role: 'button',
 										tabIndex: 0,
-										'aria-label': `${ COLOUR_NAME[ checker.player ] === 'light' ? 'Light' : 'Dark' } checker ${
+										'aria-label': t(
 											place === 'bar'
-												? 'on the bar'
-												: `on point ${ checker.lane }`
-										}`,
+												? 'checkerOnBar'
+												: 'checkerOnPoint',
+											{
+												colour: COLOUR_NAME[
+													checker.player
+												],
+												lane: checker.lane,
+											}
+										),
 										onKeyDown: ( e: React.KeyboardEvent ) =>
 											activate( e, () => {
 												onCheckerClick( checker.id );
@@ -447,7 +453,7 @@ export const BoardSvg = ( {
 											: 'var(--color-count-on-dark)'
 									}
 								>
-									{ barCount }
+									{ format.number( barCount ) }
 								</text>
 							) }
 							{ count !== undefined && (
@@ -463,7 +469,7 @@ export const BoardSvg = ( {
 											: 'var(--color-count-on-dark)'
 									}
 								>
-									{ count }
+									{ format.number( count ) }
 								</text>
 							) }
 						</g>

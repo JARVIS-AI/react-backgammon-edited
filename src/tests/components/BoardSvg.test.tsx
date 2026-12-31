@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen } from './intl';
 import userEvent from '@testing-library/user-event';
 import { BoardSvg } from '../../components/board/BoardSvg';
 import { backgammon } from '../../engine/backgammon';

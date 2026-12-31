@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen } from './intl';
 import { Provider } from 'react-redux';
 import { Toast } from '../../components/Toast';
 import { makeStore } from '../../data/createStore';

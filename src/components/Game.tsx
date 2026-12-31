@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../data/store';
+import { Link } from '../i18n/navigation';
 import { PlayerType } from '../types/PlayerType';
 import { BAR_X, FRAME, makeGeometry } from '../ui/boardGeometry';
 import { useBoxSize } from '../ui/useBoxSize';
@@ -20,14 +21,17 @@ import { GameOverDialog } from './GameOverDialog';
 import { PlayerCard } from './PlayerCard';
 import { Toast } from './Toast';
 
-const SetUpLink = () => (
-	<Link
-		href="/"
-		className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 font-medium text-accent-ink sm:min-h-10"
-	>
-		Set up a game
-	</Link>
-);
+const SetUpLink = () => {
+	const t = useTranslations( 'Game' );
+	return (
+		<Link
+			href="/"
+			className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 font-medium text-accent-ink sm:min-h-10"
+		>
+			{ t( 'setUp' ) }
+		</Link>
+	);
+};
 
 /** Percent of `total`, for placing HTML over the SVG board. */
 const pct = ( value: number, total: number ) => `${ ( value / total ) * 100 }%`;
@@ -162,16 +166,7 @@ export const Game = () => {
 			{ /* Two rows on phones: dice with the notice beside them, then the actions. */ }
 			<div className="flex flex-col gap-3 rounded-card border border-line bg-surface p-3 shadow-raised sm:p-4 lg:col-start-2 lg:row-start-2">
 				<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-					{ idle ? (
-						<Link
-							href="/"
-							className="inline-flex min-h-10 items-center justify-center rounded-control bg-accent px-4 font-medium text-accent-ink"
-						>
-							Set up a game
-						</Link>
-					) : (
-						<DiceTray />
-					) }
+					{ idle ? <SetUpLink /> : <DiceTray /> }
 					<Toast className="min-w-48 flex-1" />
 				</div>
 				{ ! idle && <ActionBar extra={ <ModeSwitch /> } /> }

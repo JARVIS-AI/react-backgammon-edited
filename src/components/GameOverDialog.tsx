@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useDispatch, useSelector, useStore } from 'react-redux';
 import { newGame } from '../data/gameSlice';
@@ -12,39 +12,17 @@ import {
 	type RootState,
 } from '../data/store';
 import { opponent } from '../engine/constants';
-import type { GameResult } from '../engine/types';
+import { useRouter } from '../i18n/navigation';
 import { PlayerType } from '../types/PlayerType';
 import { Button } from './primitives/Button';
 import { Dialog } from './primitives/Dialog';
-
-const describeResult = (
-	result: GameResult,
-	names: Record< string, string >
-): string => {
-	if ( result.kind === 'stalemate' )
-		return 'Neither player can move any more.';
-	if ( result.winner === null )
-		return 'Both players finished on the last turn.';
-	const loser = names[ opponent( result.winner ) ];
-	switch ( result.kind ) {
-		case 'resign':
-			return `${ loser } resigned.`;
-		case 'drop':
-			return `${ loser } declined the double.`;
-		case 'gammon':
-			return `Gammon: ${ loser } had not borne off a checker.`;
-		case 'backgammon':
-			return `Backgammon: ${ loser } still had a checker on the bar or in the home board.`;
-		default:
-			return `${ names[ result.winner ] } bore off all checkers first.`;
-	}
-};
 
 /**
  * Online, the server starts the next game (or a new match) for both
  * players; whoever clicks first starts it, the other tab follows.
  */
 const OnlineNext = ( { matchOver }: { matchOver: boolean } ) => {
+	const t = useTranslations( 'Game.over' );
 	const store = useStore() as AppStore;
 	const roomId = useSelector(
 		( root: RootState ) => root.net?.roomId ?? null
@@ -63,7 +41,7 @@ const OnlineNext = ( { matchOver }: { matchOver: boolean } ) => {
 			await holder.current.transport.rematch( roomId, gameNumber );
 			holder.refresh?.();
 		} catch {
-			setError( 'The next game could not be started. Please try again.' );
+			setError( t( 'startFailed' ) );
 			setBusy( false );
 		}
 	};
@@ -75,7 +53,11 @@ const OnlineNext = ( { matchOver }: { matchOver: boolean } ) => {
 				disabled={ busy }
 				onClick={ start }
 			>
-				{ busy ? 'Starting…' : matchOver ? 'New match' : 'Next game' }
+				{ busy
+					? t( 'starting' )
+					: matchOver
+						? t( 'newMatch' )
+						: t( 'nextGame' ) }
 			</Button>
 			{ error && (
 				<p role="alert" className="w-full text-sm text-danger">
@@ -88,6 +70,8 @@ const OnlineNext = ( { matchOver }: { matchOver: boolean } ) => {
 
 /** Result, points and match score, with the way forward. */
 export const GameOverDialog = () => {
+	const t = useTranslations( 'Game.over' );
+	const format = useFormatter();
 	const dispatch = useDispatch< AppDispatch >();
 	const router = useRouter();
 	const game = useSelector( ( root: RootState ) => root.game.state );
@@ -104,21 +88,23 @@ export const GameOverDialog = () => {
 	};
 	const result = game.result;
 	const matchOver = isMatchOver( session.scores, session.matchTarget );
+	const winner = result.winner ? names[ result.winner ] : '';
+	const loser = result.winner ? names[ opponent( result.winner ) ] : '';
 	const title =
 		result.winner === null
-			? 'Draw'
-			: `${ names[ result.winner ] } wins the ${ matchOver ? 'match' : 'game' }`;
+			? t( 'draw' )
+			: t( matchOver ? 'winsMatch' : 'winsGame', { winner } );
 	const restart = { variant: game.variant, options: game.options };
 
 	return (
 		// A decision is required: Escape does not dismiss this dialog.
 		<Dialog open title={ title } onClose={ () => {} }>
 			<p className="text-sm text-muted">
-				{ describeResult( result, names ) }
+				{ t( `results.${ result.kind }`, { winner, loser } ) }
 			</p>
 			{ result.winner !== null && (
 				<p className="mt-1 text-sm">
-					+{ result.points } point{ result.points === 1 ? '' : 's' }
+					{ t( 'points', { points: result.points } ) }
 				</p>
 			) }
 			<div className="my-5 flex items-center justify-between rounded-control bg-canvas px-4 py-3 tabular-nums">
@@ -126,15 +112,16 @@ export const GameOverDialog = () => {
 					{ names[ PlayerType.PLAYER_ONE ] }
 				</span>
 				<span className="px-3 text-xl font-semibold">
-					{ session.scores[ PlayerType.PLAYER_ONE ] } –{ ' ' }
-					{ session.scores[ PlayerType.PLAYER_TWO ] }
+					{ format.number( session.scores[ PlayerType.PLAYER_ONE ] ) }{ ' ' }
+					–{ ' ' }
+					{ format.number( session.scores[ PlayerType.PLAYER_TWO ] ) }
 				</span>
-				<span className="truncate text-right">
+				<span className="truncate text-end">
 					{ names[ PlayerType.PLAYER_TWO ] }
 				</span>
 			</div>
 			<p className="mb-4 text-xs text-muted">
-				Match to { session.matchTarget }
+				{ t( 'matchTo', { target: session.matchTarget } ) }
 			</p>
 			<div className="flex flex-wrap gap-2">
 				{ online && <OnlineNext matchOver={ matchOver } /> }
@@ -147,7 +134,7 @@ export const GameOverDialog = () => {
 							dispatch( newGame( restart ) );
 						} }
 					>
-						Next game
+						{ t( 'nextGame' ) }
 					</Button>
 				) }
 				{ ! online && (
@@ -164,11 +151,11 @@ export const GameOverDialog = () => {
 							dispatch( newGame( restart ) );
 						} }
 					>
-						New match
+						{ t( 'newMatch' ) }
 					</Button>
 				) }
 				<Button variant="ghost" onClick={ () => router.push( '/' ) }>
-					Start screen
+					{ t( 'startScreen' ) }
 				</Button>
 			</div>
 		</Dialog>

@@ -1,6 +1,7 @@
 'use client';
 
 import { clsx } from 'clsx';
+import { useTranslations } from 'next-intl';
 
 /** Pip positions on a 3×3 grid (0..2), per face value. */
 const PIPS: Record< number, Array< [ number, number ] > > = {
@@ -30,7 +31,11 @@ export const Die = ( { value, used, blocked, selected, next, decorative, classNa
 	// Played and unplayable dice are drawn as outlines instead of being faded,
 	// so they stay legible (3:1) while reading as inactive.
 	const inactive = used || blocked;
-	const label = `Die showing ${ value }${ used ? ', used' : '' }${ blocked && ! used ? ', cannot be played' : '' }${ next ? ', next' : '' }`;
+	const t = useTranslations( 'Game.dice' );
+	let label = t( 'showing', { value } );
+	if ( used ) label = t( 'used', { die: label } );
+	else if ( blocked ) label = t( 'blocked', { die: label } );
+	if ( next ) label = t( 'next', { die: label } );
 	return (
 		<svg
 			viewBox="0 0 48 48"

@@ -1,11 +1,13 @@
 'use client';
 
 import { clsx } from 'clsx';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { selectNotice } from '../data/selectors';
 import type { NoticeType } from '../types/NoticeType';
 import { NoticeStatusType } from '../types/NoticeStatusType';
+import { noticeKey } from '../ui/noticeKey';
 
 const STATUS_CLASSES: Record< NoticeStatusType, string > = {
 	[ NoticeStatusType.ERROR ]: 'border-danger/40 bg-danger/10',
@@ -20,6 +22,7 @@ const INFO_TIMEOUT = 3000;
  * results stay until the next notice replaces them.
  */
 export const Toast = ( { className }: { className?: string } ) => {
+	const t = useTranslations( 'Notices' );
 	const notice = useSelector( selectNotice );
 	const [ hidden, setHidden ] = useState< NoticeType | null >( null );
 
@@ -47,7 +50,7 @@ export const Toast = ( { className }: { className?: string } ) => {
 							STATUS_CLASSES[ notice.status ]
 						) }
 					>
-						{ notice.message }
+						{ t( noticeKey( notice.message ) ) }
 					</div>
 				</div>
 			) }

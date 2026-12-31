@@ -1,6 +1,7 @@
 'use client';
 
 import { clsx } from 'clsx';
+import { useFormatter, useTranslations } from 'next-intl';
 import { useSelector } from 'react-redux';
 import { selectPipCounts } from '../data/selectors';
 import type { RootState } from '../data/store';
@@ -54,6 +55,9 @@ export const PlayerCard = ( {
 	/** A slim one-line strip for phones in portrait. */
 	compact?: boolean;
 } ) => {
+	const t = useTranslations( 'Game.player' );
+	const names = useTranslations( 'StartScreen' );
+	const format = useFormatter();
 	const seat = useSelector(
 		( root: RootState ) => root.session.players[ player ]
 	);
@@ -75,9 +79,19 @@ export const PlayerCard = ( {
 				root.game.state.phase === 'awaiting-roll' )
 	);
 
+	// Until a game is set up nobody has chosen a name.
+	const idle = useSelector(
+		( root: RootState ) => root.game.state.phase === 'idle'
+	);
+	const unnamed =
+		player === PlayerType.PLAYER_ONE
+			? names( 'defaultLightName' )
+			: names( 'defaultDarkName' );
+	const name = idle ? unnamed : seat.name;
+
 	return (
 		<section
-			aria-label={ seat.name }
+			aria-label={ name }
 			data-to-move={ toMove ? 'true' : undefined }
 			data-compact={ compact ? 'true' : undefined }
 			className={ clsx(
@@ -91,7 +105,7 @@ export const PlayerCard = ( {
 			<div className="min-w-0 flex-1">
 				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 					<span className="max-w-full truncate font-semibold">
-						{ seat.name }
+						{ name }
 					</span>
 					{ seat.kind === 'remote' && (
 						<span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted">
@@ -104,42 +118,44 @@ export const PlayerCard = ( {
 										: 'border border-control'
 								) }
 							/>
-							{ online ? 'online' : 'offline' }
+							{ online ? t( 'online' ) : t( 'offline' ) }
 						</span>
 					) }
 					{ toMove && (
 						<span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-ink">
-							To move
+							{ t( 'toMove' ) }
 						</span>
 					) }
 				</div>
 				{ ! compact && (
 					<div className="text-sm text-muted tabular-nums">
-						{ pips } pips
+						{ t( 'pips', { count: pips } ) }
 					</div>
 				) }
 			</div>
 			{ compact && (
 				<span className="shrink-0 text-sm text-muted tabular-nums">
-					{ pips } pips
+					{ t( 'pips', { count: pips } ) }
 				</span>
 			) }
 			{ cube.owner === player && (
 				<span
-					aria-label={ `Doubling cube at ${ cube.value }` }
+					aria-label={ t( 'cube', { value: cube.value } ) }
 					className="grid size-8 place-items-center rounded-[6px] border-2 border-control bg-canvas text-sm font-bold tabular-nums"
 				>
-					{ cube.value }
+					{ format.number( cube.value ) }
 				</span>
 			) }
-			<div className="text-right">
+			<div className="text-end">
 				<div className="text-lg font-semibold tabular-nums">
-					{ score }{ ' ' }
+					{ format.number( score ) }{ ' ' }
 					<span className="text-sm font-normal text-muted">
-						/ { target }
+						/ { format.number( target ) }
 					</span>
 				</div>
-				{ ! compact && <div className="text-xs text-muted">score</div> }
+				{ ! compact && (
+					<div className="text-xs text-muted">{ t( 'score' ) }</div>
+				) }
 			</div>
 		</section>
 	);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { offerDouble, resign, undoStep } from '../data/gameSlice';
@@ -14,6 +15,7 @@ import { selectCubeAllowed } from '../data/selectors';
 
 /** The actions of the player to move: roll, double, undo, resign. */
 export const ActionBar = ( { extra }: { extra?: React.ReactNode } ) => {
+	const t = useTranslations( 'Game' );
 	const dispatch = useDispatch< AppDispatch >();
 	const game = useSelector( ( root: RootState ) => root.game.state );
 	const players = useSelector( ( root: RootState ) => root.session.players );
@@ -47,7 +49,7 @@ export const ActionBar = ( { extra }: { extra?: React.ReactNode } ) => {
 						className="min-h-11 flex-1 text-base"
 						onClick={ () => dispatch( requestRoll() ) }
 					>
-						Roll
+						{ t( 'actions.roll' ) }
 					</Button>
 					<Button
 						className="min-h-11 flex-1 text-base"
@@ -57,55 +59,56 @@ export const ActionBar = ( { extra }: { extra?: React.ReactNode } ) => {
 							dispatch( offerDouble( { player: game.player } ) )
 						}
 					>
-						Double
+						{ t( 'actions.double' ) }
 					</Button>
 				</div>
 			) }
 			<div
 				role="group"
-				aria-label="Game actions"
+				aria-label={ t( 'actions.label' ) }
 				className="flex flex-wrap items-center gap-2"
 			>
 				<Button
 					className="min-h-11 sm:min-h-9"
 					onClick={ () => dispatch( undoStep() ) }
 					disabled={ ! canUndo }
-					aria-label="Undo"
 				>
-					Undo
+					{ t( 'actions.undo' ) }
 				</Button>
 				<Button
 					className="min-h-11 sm:min-h-9"
 					onClick={ () => setConfirmResign( true ) }
 					disabled={ ! inPlay }
 				>
-					Resign
+					{ t( 'actions.resign' ) }
 				</Button>
-				{ extra && <span className="ml-auto">{ extra }</span> }
+				{ extra && <span className="ms-auto">{ extra }</span> }
 			</div>
 			{ cubeInGame &&
 				game.cube.owner === null &&
 				game.phase !== 'idle' && (
 					<p className="text-xs text-muted">
-						Cube in the middle at { game.cube.value }
-						{ ! cubeAllowed && ' · Crawford game, no doubling' }
+						{ t( 'cubeInMiddle', { value: game.cube.value } ) }
+						{ ! cubeAllowed && ` · ${ t( 'crawford' ) }` }
 					</p>
 				) }
 			<Dialog
 				open={ confirmResign && inPlay }
-				title="Resign this game?"
+				title={ t( 'resignDialog.title' ) }
 				onClose={ () => setConfirmResign( false ) }
 			>
 				<p className="mb-5 text-sm text-muted">
-					{ winner } gets { game.cube.value } point
-					{ game.cube.value === 1 ? '' : 's' }.
+					{ t( 'resignDialog.body', {
+						winner,
+						points: game.cube.value,
+					} ) }
 				</p>
 				<div className="flex gap-2">
 					<Button
 						className="flex-1"
 						onClick={ () => setConfirmResign( false ) }
 					>
-						Keep playing
+						{ t( 'resignDialog.keepPlaying' ) }
 					</Button>
 					<Button
 						variant="primary"
@@ -116,7 +119,7 @@ export const ActionBar = ( { extra }: { extra?: React.ReactNode } ) => {
 								dispatch( resign( { player: resigner } ) );
 						} }
 					>
-						Resign game
+						{ t( 'resignDialog.confirm' ) }
 					</Button>
 				</div>
 			</Dialog>

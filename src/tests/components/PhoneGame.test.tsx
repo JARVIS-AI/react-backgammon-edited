@@ -1,12 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render } from './intl';
 import { Provider } from 'react-redux';
 import { Game } from '../../components/Game';
 import { makeStore } from '../../data/createStore';
 import { loadSnapshot, newGame } from '../../data/gameSlice';
 import { P1 } from '../engine/fixtures';
-
-vi.mock( 'next/navigation', () => ( { useRouter: () => ( { push: () => {} } ), usePathname: () => '/game' } ) );
 
 const mediaMatches = ( matches: boolean ) =>
 	vi.stubGlobal( 'matchMedia', ( query: string ) => ( {

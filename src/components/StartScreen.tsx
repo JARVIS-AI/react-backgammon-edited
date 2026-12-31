@@ -97,7 +97,7 @@ export const StartScreen = () => {
 	const [ opponent, setOpponent ] = useState< Opponent >( 'ai' );
 	const [ difficulty, setDifficulty ] = useState< Difficulty >( 'easy' );
 	const [ blue, setBlue ] = useState( 'Niels' );
-	const [ red, setRed ] = useState( 'Dark' );
+	const [ red, setRed ] = useState( t( 'defaultDarkName' ) );
 	const [ length, setLength ] = useState< Length >( '1' );
 	const [ cube, setCube ] = useState( true );
 	const [ rerolls, setRerolls ] = useState< Rerolls >( 'unlimited' );

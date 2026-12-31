@@ -98,5 +98,165 @@
 			"description": "Crafted with care to bring classic Backgammon and Dutch Triktrak together in a clean, responsive web experience with full English and Persian support.",
 			"close": "Close"
 		}
-	}
+	},
+  "Game": {
+    "setUp": "Set up a game",
+    "actions": {
+      "label": "Game actions",
+      "roll": "Roll",
+      "double": "Double",
+      "undo": "Undo",
+      "resign": "Resign"
+    },
+    "cubeInMiddle": "Cube in the middle at {value, number}",
+    "crawford": "Crawford game, no doubling",
+    "resignDialog": {
+      "title": "Resign this game?",
+      "body": "{winner} gets {points, plural, one {# point} other {# points}}.",
+      "keepPlaying": "Keep playing",
+      "confirm": "Resign game"
+    },
+    "cubeDialog": {
+      "title": "{doubler} doubles to {next, number}",
+      "body": "{taker}, take and play on for {next, plural, one {# point} other {# points}}, or drop and give up this game for {value, plural, one {# point} other {# points}}.",
+      "take": "Take",
+      "drop": "Drop"
+    },
+    "dice": {
+      "idle": "Start a game to roll.",
+      "opening": "Waiting for the opening roll…",
+      "over": "Game over.",
+      "rolling": "{name} is rolling…",
+      "play": "Play the {value, number}",
+      "showing": "Die showing {value, number}",
+      "used": "{die}, used",
+      "blocked": "{die}, cannot be played",
+      "next": "{die}, next"
+    },
+    "mode": {
+      "label": "Advanced",
+      "description": "Pick a die, then a checker."
+    },
+    "player": {
+      "online": "online",
+      "offline": "offline",
+      "toMove": "To move",
+      "pips": "{count, number} pips",
+      "cube": "Doubling cube at {value, number}",
+      "score": "score"
+    },
+    "over": {
+      "draw": "Draw",
+      "winsGame": "{winner} wins the game",
+      "winsMatch": "{winner} wins the match",
+      "results": {
+        "single": "{winner} bore off all checkers first.",
+        "gammon": "Gammon: {loser} had not borne off a checker.",
+        "backgammon": "Backgammon: {loser} still had a checker on the bar or in the home board.",
+        "resign": "{loser} resigned.",
+        "drop": "{loser} declined the double.",
+        "stalemate": "Neither player can move any more.",
+        "draw": "Both players finished on the last turn."
+      },
+      "points": "{points, number, ::sign-always} {points, plural, one {point} other {points}}",
+      "matchTo": "Match to {target, number}",
+      "nextGame": "Next game",
+      "newMatch": "New match",
+      "starting": "Starting…",
+      "startFailed": "The next game could not be started. Please try again.",
+      "startScreen": "Start screen"
+    },
+    "board": {
+      "label": "Backgammon board",
+      "emptyPoint": "Point {lane, number}, empty",
+      "point": "Point {lane, number}, {count, number} {colour, select, light {light} other {dark}} {count, plural, one {checker} other {checkers}}",
+      "checkerOnBar": "{colour, select, light {Light} other {Dark}} checker on the bar",
+      "checkerOnPoint": "{colour, select, light {Light} other {Dark}} checker on point {lane, number}",
+      "moveTo": "Move to point {lane, number} with the {die, number}",
+      "bearOff": "Bear off with the {die, number}",
+      "moveToLane": "Move to lane {lane, number}"
+    }
+  },
+  "Room": {
+    "opening": "Opening room {code}…",
+    "retry": "Try again",
+    "backToStart": "Back to the start",
+    "unavailable": {
+      "title": "Online play is not available yet",
+      "body": "This site is not connected to its game server yet. You can still play on one screen or against the computer."
+    },
+    "notFound": {
+      "title": "Room not found",
+      "body": "There is no room with the code {code}. Check the code or start a new game."
+    },
+    "full": {
+      "title": "This room is full",
+      "body": "Two players are already playing in room {code}."
+    },
+    "error": {
+      "title": "Could not open the room",
+      "body": "Please check your connection and try again ({code})."
+    },
+    "lobby": {
+      "title": "Your room",
+      "description": "Send the link or the code to the friend you want to play with.",
+      "codeLabel": "Room code",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "cancel": "Cancel",
+      "waiting": "Waiting for your friend to join…"
+    },
+    "join": {
+      "title": "{host} invites you to {game}",
+      "body": "Match to {points, plural, one {# point} other {# points}}. {host} plays Light, you play Dark.",
+      "nameLabel": "Your name",
+      "submit": "Join game",
+      "joining": "Joining…",
+      "errors": {
+        "full": "Someone else took the seat just now.",
+        "notFound": "This room no longer exists.",
+        "failed": "Joining did not work. Please try again."
+      }
+    }
+  },
+  "Notices": {
+    "FINISHED_CHECKER": "You cannot move a finished checker back into the game!",
+    "MOVE_CHECKER": "Moved the checker to the target lane.",
+    "MOVE_CHECKER_AND_HIT": "Moved the checker to the target lane and hit the opponent.",
+    "MUST_PLAY_MAX_DICE": "You must play as many dice as possible. Choose a move that lets you use the remaining dice.",
+    "GAME_OVER": "The game is over. Restart to play again.",
+    "NOT_YOUR_CHECKER": "This is not your checker.",
+    "NOT_ALL_CHECKERS_IN_END_ZONE": "Not all checkers are in the end zone.",
+    "TARGET_OCCUPIED_BY_OPPONENT": "The target lane is occupied by your opponent's checkers.",
+    "ROLL_DICE_FIRST": "You need to roll the dice first.",
+    "SELECT_DIE_FIRST": "Select the die you want to play first.",
+    "DIE_NOT_PLAYABLE": "This die cannot be played right now.",
+    "PREVIEW_MOVE": "Choose a highlighted point to move the checker there.",
+    "NO_MOVE_FOR_CHECKER": "This checker has no legal move with the remaining dice.",
+    "WAITING_CHECKER": "You need to move the waiting checker first.",
+    "WELCOME": "Welcome to Backgammon!",
+    "PLAYER_TWO_WINS": "Dark wins!",
+    "PLAYER_ONE_WINS": "Light wins!",
+    "INVALID_POSITION": "Position rejected: the saved game is not valid.",
+    "UNKNOWN_VARIANT": "This game variant is not available yet.",
+    "OPPONENT_FORFEITED": "The previous roll could not be played, so the turn passed.",
+    "MOVE_UNDONE": "Last move has been undone.",
+    "NO_MOVES_TO_UNDO": "There are no moves to undo.",
+    "TURN_FORFEITED": "No playable dice — the turn passes to the opponent.",
+    "ROLL_AGAIN": "Roll again!",
+    "GAME_DRAWN": "The game is a draw.",
+    "ENTER_ON_DOUBLES": "Checkers can only enter on a double or a tric trac.",
+    "PLAY_DICE_IN_ORDER": "The dice are played in order: this checker cannot use the next die.",
+    "POINT_FULL": "That point already holds the most checkers allowed.",
+    "BONUS_ROLL": "All dice played: a bonus roll.",
+    "COMPUTER_TURN": "The computer is moving. Your turn comes next.",
+    "COMPUTER_THINKING": "The computer is thinking…",
+    "ONLINE_REFUSED": "The server did not accept that move, so the board shows the game as stored.",
+    "HOME_BOARD_LOCKED": "Checkers in your home board cannot move there any more; they can only bear off.",
+    "BEAR_OFF_EXACT": "Bearing off needs the exact number on the die.",
+    "ALL_CHECKERS_IN_FIRST": "All your checkers must be on the board before checkers in your first quarter move or one enters your home board.",
+    "FIRST_QUARTER_NOT_EMPTY": "Your first quarter must be empty before a checker may enter your home board.",
+    "FINAL_TURN": "All checkers of the first player are off: the other player gets one final roll to draw level.",
+    "CUBE_NOT_ALLOWED": "You cannot double right now."
+  }
 }

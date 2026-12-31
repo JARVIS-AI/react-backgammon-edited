@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { render, screen, waitFor } from './intl';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { RoomScreen } from '../../components/RoomScreen';
@@ -9,8 +9,6 @@ import { createOnlineDriver } from '../../net/onlineDriver';
 import { scripted } from '../../runtime/rng';
 import { P2 } from '../engine/fixtures';
 import { fakeNetwork } from '../net/fakeNetwork';
-
-vi.mock( 'next/navigation', () => ( { useRouter: () => ( { push: () => {} } ), usePathname: () => '/room/X' } ) );
 
 const visit = ( net: ReturnType< typeof fakeNetwork >, userId: string, code: string ) => {
 	const holder = createOnlineHolder();

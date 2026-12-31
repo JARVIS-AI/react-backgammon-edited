@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { useSelector, useStore } from 'react-redux';
 import { selectLegalSteps } from '../data/selectors';
@@ -9,11 +10,6 @@ import type { Checker, Step } from '../engine/types';
 import { makeGeometry } from '../ui/boardGeometry';
 import { BoardSvg } from './board/BoardSvg';
 import { useBoardInteraction } from './board/useBoardInteraction';
-
-const describeTarget = ( step: Step, player: Checker[ 'player' ] ) =>
-	step.to === OFF[ player ]
-		? `Bear off with the ${ step.die }`
-		: `Move to point ${ step.to } with the ${ step.die }`;
 
 /** The top checker of every stack that has a legal step. */
 const movableIds = ( checkers: Checker[], steps: Step[] ): number[] =>
@@ -41,6 +37,7 @@ export const Board = ( {
 	height?: number;
 	className?: string;
 } ) => {
+	const t = useTranslations( 'Game.board' );
 	const store = useStore< RootState >();
 	const checkers = useSelector(
 		( root: RootState ) => root.game.state.checkers
@@ -58,7 +55,10 @@ export const Board = ( {
 		for ( const option of [ ...preview.options ].sort(
 			( a, b ) => b.die - a.die
 		) ) {
-			targetLabels[ option.to ] = describeTarget( option, player );
+			targetLabels[ option.to ] =
+				option.to === OFF[ player ]
+					? t( 'bearOff', { die: option.die } )
+					: t( 'moveTo', { lane: option.to, die: option.die } );
 		}
 	}
 

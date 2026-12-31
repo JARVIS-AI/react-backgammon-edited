@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { render, screen } from './intl';
 import { Provider } from 'react-redux';
 import { GameOverDialog } from '../../components/GameOverDialog';
 import { PlayerCard } from '../../components/PlayerCard';
@@ -8,8 +8,6 @@ import { loadSnapshot, newGame } from '../../data/gameSlice';
 import { joinedRoom, opponentPresence } from '../../data/netSlice';
 import { configureSession } from '../../data/sessionSlice';
 import { P1, P2 } from '../engine/fixtures';
-
-vi.mock( 'next/navigation', () => ( { useRouter: () => ( { push: () => {} } ) } ) );
 
 const onlineStore = () => {
 	const store = makeStore();

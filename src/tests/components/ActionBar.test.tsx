@@ -1,5 +1,5 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { act, render, screen, waitFor } from './intl';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { ActionBar } from '../../components/ActionBar';
@@ -13,9 +13,6 @@ import { scripted } from '../../runtime/rng';
 import { createTurnDriver } from '../../runtime/turnDriver';
 import type { Player } from '../../engine/types';
 import { P1, P2 } from '../engine/fixtures';
-
-const push = vi.fn();
-vi.mock( 'next/navigation', () => ( { useRouter: () => ( { push } ) } ) );
 
 const players = {
 	[ P1 ]: { kind: 'human' as const, name: 'Niels' },
@@ -57,8 +54,6 @@ const setup = ( {
 const pause = () => act( () => new Promise( ( r ) => setTimeout( r, 20 ) ) );
 
 describe( 'ActionBar and the doubling cube', () => {
-	beforeEach( () => push.mockReset() );
-
 	it( 'a human in a cube game gets a Roll button instead of an auto-roll', async () => {
 		const store = setup();
 		await pause();

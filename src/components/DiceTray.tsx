@@ -1,6 +1,7 @@
 'use client';
 
 import { clsx } from 'clsx';
+import { useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectPlayableDice } from '../data/selectors';
 import type { AppDispatch, RootState } from '../data/store';
@@ -31,14 +32,17 @@ const facesOf = ( root: RootState ): Face[] => {
 	];
 };
 
-const statusText = ( root: RootState ): string | null => {
-	const { phase, player } = root.game.state;
-	if ( phase === 'idle' ) return 'Start a game to roll.';
-	if ( phase === 'opening' ) return 'Waiting for the opening roll…';
-	if ( phase === 'over' ) return 'Game over.';
-	if ( phase === 'awaiting-roll' && player ) {
-		return `${ root.session.players[ player ].name } is rolling…`;
-	}
+/** What the tray says while no dice are on the table. */
+const useStatusText = (): string | null => {
+	const t = useTranslations( 'Game.dice' );
+	const phase = useSelector( ( root: RootState ) => root.game.state.phase );
+	const roller = useSelector( ( { game, session }: RootState ) =>
+		game.state.player ? session.players[ game.state.player ].name : null
+	);
+	if ( phase === 'idle' || phase === 'opening' || phase === 'over' )
+		return t( phase );
+	if ( phase === 'awaiting-roll' && roller )
+		return t( 'rolling', { name: roller } );
 	return null;
 };
 
@@ -54,12 +58,13 @@ export const DiceTray = ( {
 	/** The dice lie on the felt (phones): give the status text a surface. */
 	onBoard?: boolean;
 } ) => {
+	const t = useTranslations( 'Game.dice' );
 	const dispatch = useDispatch< AppDispatch >();
 	const faces = useSelector(
 		facesOf,
 		( a, b ) => JSON.stringify( a ) === JSON.stringify( b )
 	);
-	const status = useSelector( statusText );
+	const status = useStatusText();
 	const roll = useSelector( ( root: RootState ) => root.game.state.roll );
 	const mode = useSelector( ( root: RootState ) => root.ui.mode );
 	const playable = useSelector( selectPlayableDice );
@@ -122,7 +127,7 @@ export const DiceTray = ( {
 					<button
 						key={ index }
 						type="button"
-						aria-label={ `Play the ${ face.value }` }
+						aria-label={ t( 'play', { value: face.value } ) }
 						aria-pressed={ chosen === face.value }
 						disabled={ blocked }
 						onClick={ () => dispatch( selectDie( face.value ) ) }
@@ -140,14 +145,15 @@ export const DiceTray = ( {
 
 /** Beginner (checker, then point) or advanced (die, then checker) input. */
 export const ModeSwitch = () => {
+	const t = useTranslations( 'Game.mode' );
 	const dispatch = useDispatch< AppDispatch >();
 	const advanced = useSelector(
 		( root: RootState ) => root.ui.mode === 'advanced'
 	);
 	return (
 		<Switch
-			label="Advanced"
-			description="Pick a die, then a checker."
+			label={ t( 'label' ) }
+			description={ t( 'description' ) }
 			checked={ advanced }
 			onChange={ ( on ) =>
 				dispatch( setMode( on ? 'advanced' : 'beginner' ) )

@@ -1,20 +1,12 @@
-import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen } from './intl';
 import { Provider } from 'react-redux';
-import messages from '../../../messages/en.json';
 import { RoomScreen } from '../../components/RoomScreen';
 import { StartScreen } from '../../components/StartScreen';
 import { makeStore } from '../../data/createStore';
 
-vi.mock( 'next/navigation', () => ( { useRouter: () => ( { push: () => {} } ), usePathname: () => '/' } ) );
-
 const withStore = ( ui: React.ReactNode ) =>
-	render(
-		<NextIntlClientProvider locale="en" messages={ messages }>
-			<Provider store={ makeStore() }>{ ui }</Provider>
-		</NextIntlClientProvider>
-	);
+	render( <Provider store={ makeStore() }>{ ui }</Provider> );
 
 describe( 'without a configured backend (no Supabase keys)', () => {
 	afterEach( () => vi.unstubAllEnvs() );
