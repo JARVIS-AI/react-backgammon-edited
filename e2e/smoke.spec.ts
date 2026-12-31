@@ -181,6 +181,7 @@ test( 'switching the language keeps the game in play', async ( { page } ) => {
 	await page.getByRole( 'button', { name: 'FA', exact: true } ).click();
 	await page.waitForURL( '**/fa/game' );
 	await expect( page.locator( 'html' ) ).toHaveAttribute( 'dir', 'rtl' );
-	await expect( page.getByRole( 'group', { name: 'Backgammon board' } ) ).toBeVisible();
+	await expect( page.getByRole( 'group', { name: 'صفحه تخته نرد' } ) ).toBeVisible();
+	await expect( page.getByRole( 'button', { name: 'تسلیم' } ) ).toBeVisible();
 	expect( await game( page ) ).toEqual( before );
 } );
