@@ -5,7 +5,7 @@
  * room, wait in the lobby or join, then connect the game and presence.
  * Everything is undone when the page goes away.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'react-redux';
 import type { AppStore } from '../data/createStore';
 import { leftRoom, opponentPresence } from '../data/netSlice';
@@ -35,11 +35,16 @@ const codeOf = ( error: unknown ) =>
 	( error as { code?: string } )?.code ?? 'SERVER_ERROR';
 
 export const useRoom = ( code: string, deps: RoomDeps ) => {
+	
 	const store = useStore() as AppStore;
+	
 	const [ state, setState ] = useState< RoomScreenState >( {
 		kind: 'loading',
 	} );
 	const [ attempt, setAttempt ] = useState( 0 );
+	
+	// const depsRef = useRef( deps );
+	// depsRef.current = deps;
 
 	useEffect( () => {
 		let live = true;
@@ -50,7 +55,11 @@ export const useRoom = ( code: string, deps: RoomDeps ) => {
 		// Whether this page has shown the room (lobby or game) already.
 		let seenRoom = false;
 
+		let refreshing = false;
+
 		const refresh = async () => {
+			if ( refreshing ) return;
+			refreshing = true;
 			try {
 				const me = await deps.signIn();
 				const room = await deps.transport.describeRoom( code );
@@ -124,6 +133,9 @@ export const useRoom = ( code: string, deps: RoomDeps ) => {
 						? { kind: 'not-found' }
 						: { kind: 'error', code: errorCode }
 				);
+			}
+			finally {
+				refreshing = false;
 			}
 		};
 		void refresh();

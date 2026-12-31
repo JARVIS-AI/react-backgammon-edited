@@ -1,13 +1,21 @@
+import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
+import messages from '../../../messages/en.json';
 import { StartScreen } from '../../components/StartScreen';
 import { makeStore } from '../../data/createStore';
 import { P1, P2 } from '../engine/fixtures';
 
 const push = vi.fn();
-vi.mock( 'next/navigation', () => ( { useRouter: () => ( { push } ) } ) );
+vi.mock( '../../i18n/navigation', () => ( {
+	Link: 'a',
+	redirect: vi.fn(),
+	usePathname: () => '/',
+	useRouter: () => ( { push } ),
+	getPathname: vi.fn( () => '/' ),
+} ) );
 
 const createRoom = vi.fn();
 vi.mock( '../../net/appRoom', () => ( {
@@ -22,9 +30,11 @@ vi.stubEnv( 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'anon' );
 const renderStart = () => {
 	const store = makeStore();
 	render(
-		<Provider store={ store }>
-			<StartScreen />
-		</Provider>
+		<NextIntlClientProvider locale="en" messages={ messages }>
+			<Provider store={ store }>
+				<StartScreen />
+			</Provider>
+		</NextIntlClientProvider>
 	);
 	return store;
 };

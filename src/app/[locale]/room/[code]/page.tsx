@@ -1,4 +1,4 @@
-import { RoomScreen } from '../../../components/RoomScreen';
+import { RoomScreen } from '../../../../components/RoomScreen';
 
 export default async function RoomPage( {
 	params,

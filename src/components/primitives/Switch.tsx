@@ -24,6 +24,7 @@ export const Switch = ( { label, description, checked, onChange, disabled, id, c
 		<span className={ clsx( 'inline-flex items-center gap-2', className ) } title={ description }>
 			<button
 				type="button"
+				dir="ltr"
 				role="switch"
 				id={ buttonId }
 				aria-checked={ checked }

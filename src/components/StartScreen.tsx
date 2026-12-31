@@ -1,16 +1,17 @@
 'use client';
 
 import { clsx } from 'clsx';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { newGame } from '../data/gameSlice';
 import { configureSession } from '../data/sessionSlice';
 import type { AppDispatch } from '../data/store';
 import type { VariantId } from '../engine/types';
-import { PlayerType } from '../types';
+import { useRouter } from '../i18n/navigation';
 import { appTransport, signIn } from '../net/appRoom';
 import { onlineConfigured } from '../net/config';
+import { PlayerType } from '../types';
 import { Button } from './primitives/Button';
 import { Segmented } from './primitives/Segmented';
 import { Switch } from './primitives/Switch';
@@ -21,24 +22,9 @@ type Difficulty = 'easy' | 'medium' | 'hard';
 type Rerolls = 'unlimited' | '1' | '2';
 type PerPoint = 'none' | '5' | '3';
 
-const VARIANTS: Array< {
-	id: VariantId;
-	title: string;
-	blurb: string;
-	available: boolean;
-} > = [
-	{
-		id: 'backgammon',
-		title: 'Backgammon',
-		blurb: 'The classic race with hitting, the doubling cube and gammons.',
-		available: true,
-	},
-	{
-		id: 'triktrak',
-		title: 'Triktrak',
-		blurb: 'The Dutch game: enter all fifteen checkers, doubles roll again.',
-		available: true,
-	},
+const VARIANT_IDS: Array<{ id: VariantId; available: boolean }> = [
+	{ id: 'backgammon', available: true },
+	{ id: 'triktrak', available: true },
 ];
 
 /** Two stacked checkers as a tiny emblem for a variant card. */
@@ -104,6 +90,7 @@ const NameField = ( {
 };
 
 export const StartScreen = () => {
+	const t = useTranslations( 'StartScreen' );
 	const dispatch = useDispatch< AppDispatch >();
 	const router = useRouter();
 	const [ variant, setVariant ] = useState< VariantId >( 'triktrak' );
@@ -150,13 +137,11 @@ export const StartScreen = () => {
 				variant,
 				options: gameOptions(),
 				matchTarget: Number( length ),
-				name: blue.trim() || 'Light',
+				name: blue.trim() || t( 'defaultLightName' ),
 			} );
 			router.push( `/room/${ code }` );
 		} catch {
-			setCreateError(
-				'We could not create the room. Please check your connection and try again.'
-			);
+			setCreateError( t( 'errors.createRoomFailed' ) );
 			setCreating( false );
 		}
 	};
@@ -171,16 +156,23 @@ export const StartScreen = () => {
 				players: {
 					[ PlayerType.PLAYER_ONE ]: {
 						kind: 'human',
-						name: blue.trim() || 'Light',
+						name: blue.trim() || t( 'defaultLightName' ),
 					},
 					[ PlayerType.PLAYER_TWO ]:
 						opponent === 'ai'
 							? {
 									kind: 'ai',
-									name: `Computer (${ difficulty[ 0 ].toUpperCase() }${ difficulty.slice( 1 ) })`,
+									name: t( 'computerName', {
+										difficulty: t(
+											`difficulties.${ difficulty }`
+										),
+									} ),
 									level: difficulty,
 								}
-							: { kind: 'human', name: red.trim() || 'Dark' },
+							: {
+									kind: 'human',
+									name: red.trim() || t( 'defaultDarkName' ),
+								},
 				},
 				matchTarget: Number( length ),
 			} )
@@ -199,11 +191,10 @@ export const StartScreen = () => {
 		<section className="mx-auto flex max-w-2xl flex-col gap-8 pt-4 sm:pt-10">
 			<div>
 				<h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-					Roll the dice.
+					{ t( 'title' ) }
 				</h1>
 				<p className="mt-2 max-w-prose text-muted">
-					Pick a game, set up the table, and play on one screen with a
-					friend.
+					{ t( 'subtitle' ) }
 				</p>
 			</div>
 
@@ -212,14 +203,14 @@ export const StartScreen = () => {
 					id={ variantLabel }
 					className="text-xs font-medium uppercase tracking-wide text-muted"
 				>
-					Game
+					{ t( 'gameLabel' ) }
 				</span>
 				<div
 					role="radiogroup"
 					aria-labelledby={ variantLabel }
 					className="grid gap-3 sm:grid-cols-2"
 				>
-					{ VARIANTS.map( ( v ) => {
+					{ VARIANT_IDS.map( ( v ) => {
 						const checked = v.id === variant;
 						return (
 							<button
@@ -231,7 +222,7 @@ export const StartScreen = () => {
 								disabled={ ! v.available }
 								onClick={ () => setVariant( v.id ) }
 								className={ clsx(
-									'flex items-start gap-3 rounded-card border bg-surface p-4 text-left transition-shadow disabled:cursor-not-allowed',
+									'flex items-start gap-3 rounded-card border bg-surface p-4 text-start transition-shadow disabled:cursor-not-allowed',
 									checked
 										? 'border-2 border-focus shadow-raised'
 										: 'border-2 border-control enabled:hover:shadow-raised disabled:border-dashed disabled:border-line'
@@ -240,15 +231,15 @@ export const StartScreen = () => {
 								<Emblem muted={ ! v.available } />
 								<span className="flex flex-col gap-1">
 									<span className="flex items-center gap-2 font-semibold">
-										{ v.title }
+										{ t( `variants.${ v.id }.title` ) }
 										{ ! v.available && (
 											<span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-medium text-muted">
-												Coming soon
+												{ t( 'comingSoon' ) }
 											</span>
 										) }
 									</span>
 									<span className="text-sm text-muted">
-										{ v.blurb }
+										{ t( `variants.${ v.id }.blurb` ) }
 									</span>
 								</span>
 							</button>
@@ -258,52 +249,54 @@ export const StartScreen = () => {
 			</div>
 
 			<Segmented< Opponent >
-				label="Opponent"
+				label={ t( 'opponentLabel' ) }
 				value={ opponent }
 				onChange={ setOpponent }
 				options={ [
-					{ value: 'local', label: 'Local' },
-					{ value: 'ai', label: 'Computer' },
+					{ value: 'local', label: t( 'opponents.local' ) },
+					{ value: 'ai', label: t( 'opponents.ai' ) },
 					{
 						value: 'online',
-						label: 'Online',
+						label: t( 'opponents.online' ),
 						disabled: ! online,
-						hint: online ? undefined : 'Not set up yet',
+						hint: online ? undefined : t( 'onlineNotSetUpHint' ),
 					},
 				] }
 			/>
 			{ ! online && (
 				<p className="-mt-6 text-sm text-muted">
-					Online play is not set up yet.
+					{ t( 'onlineNotSetUpNotice' ) }
 				</p>
 			) }
 
 			<div className="grid gap-4 sm:grid-cols-2">
 				<NameField
-					label="Light player"
+					label={ t( 'lightPlayer' ) }
 					value={ blue }
 					onChange={ setBlue }
 					swatch="bg-checker-light border-checker-light-rim"
 				/>
 				{ opponent === 'ai' ? (
 					<Segmented< Difficulty >
-						label="Difficulty"
+						label={ t( 'difficultyLabel' ) }
 						value={ difficulty }
 						onChange={ setDifficulty }
 						options={ [
-							{ value: 'easy', label: 'Easy' },
-							{ value: 'medium', label: 'Medium' },
-							{ value: 'hard', label: 'Hard' },
+							{ value: 'easy', label: t( 'difficulties.easy' ) },
+							{
+								value: 'medium',
+								label: t( 'difficulties.medium' ),
+							},
+							{ value: 'hard', label: t( 'difficulties.hard' ) },
 						] }
 					/>
 				) : opponent === 'online' ? (
 					<p className="self-end text-sm text-muted">
-						You play Light. Create the room, then send the link to
-						your friend, who plays Dark.
+						{ t( 'onlineHint' ) }
 					</p>
 				) : (
 					<NameField
-						label="Dark player"
+						label={ t( 'darkPlayer' ) }
 						value={ red }
 						onChange={ setRed }
 						swatch="bg-checker-dark border-checker-dark-rim"
@@ -312,25 +305,25 @@ export const StartScreen = () => {
 			</div>
 			{ opponent === 'ai' && (
 				<p className="-mt-2 text-sm text-muted">
-					You play Light; the computer plays Dark.
+					{ t( 'aiHint' ) }
 				</p>
 			) }
 
 			<div className="flex flex-wrap items-end gap-6">
 				<Segmented< Length >
-					label="Match length"
+					label={ t( 'matchLengthLabel' ) }
 					value={ length }
 					onChange={ setLength }
 					options={ [
-						{ value: '1', label: '1 point' },
-						{ value: '3', label: '3 points' },
-						{ value: '5', label: '5 points' },
-						{ value: '7', label: '7 points' },
+						{ value: '1', label: t( 'lengths.1' ) },
+						{ value: '3', label: t( 'lengths.3' ) },
+						{ value: '5', label: t( 'lengths.5' ) },
+						{ value: '7', label: t( 'lengths.7' ) },
 					] }
 				/>
 				{ variant === 'backgammon' && (
 					<Switch
-						label="Doubling cube"
+						label={ t( 'doublingCube' ) }
 						checked={ cube && length !== '1' }
 						onChange={ setCube }
 						disabled={ length === '1' }
@@ -342,43 +335,61 @@ export const StartScreen = () => {
 			{ variant === 'triktrak' && (
 				<fieldset className="flex flex-col gap-5 rounded-card border-2 border-line p-4">
 					<legend className="px-1 text-xs font-medium uppercase tracking-wide text-muted">
-						Triktrak rules
+						{ t( 'triktrakRules.legend' ) }
 					</legend>
 					<div className="flex flex-wrap gap-6">
 						<Segmented< Rerolls >
-							label="Bonus rolls per turn"
+							label={ t( 'triktrakRules.bonusRollsLabel' ) }
 							value={ rerolls }
 							onChange={ setRerolls }
 							options={ [
-								{ value: 'unlimited', label: 'Unlimited' },
-								{ value: '1', label: 'Once' },
-								{ value: '2', label: 'Twice' },
+								{
+									value: 'unlimited',
+									label: t( 'triktrakRules.rerolls.unlimited' ),
+								},
+								{
+									value: '1',
+									label: t( 'triktrakRules.rerolls.1' ),
+								},
+								{
+									value: '2',
+									label: t( 'triktrakRules.rerolls.2' ),
+								},
 							] }
 						/>
 						<Segmented< PerPoint >
-							label="Checkers per point"
+							label={ t( 'triktrakRules.perPointLabel' ) }
 							value={ perPoint }
 							onChange={ setPerPoint }
 							options={ [
-								{ value: 'none', label: 'No limit' },
-								{ value: '5', label: '5' },
-								{ value: '3', label: '3' },
+								{
+									value: 'none',
+									label: t( 'triktrakRules.perPoint.none' ),
+								},
+								{
+									value: '5',
+									label: t( 'triktrakRules.perPoint.5' ),
+								},
+								{
+									value: '3',
+									label: t( 'triktrakRules.perPoint.3' ),
+								},
 							] }
 						/>
 					</div>
 					<div className="flex flex-col gap-3">
 						<Switch
-							label="Bonus roll only when all dice were played"
+							label={ t( 'triktrakRules.onlyIfCompleted' ) }
 							checked={ onlyIfCompleted }
 							onChange={ setOnlyIfCompleted }
 						/>
 						<Switch
-							label="Enter only on doubles"
+							label={ t( 'triktrakRules.enterOnDoubles' ) }
 							checked={ enterOnDoubles }
 							onChange={ setEnterOnDoubles }
 						/>
 						<Switch
-							label="Final turn for the second player"
+							label={ t( 'triktrakRules.finalTurn' ) }
 							checked={ finalTurn }
 							onChange={ setFinalTurn }
 						/>
@@ -396,9 +407,9 @@ export const StartScreen = () => {
 					>
 						{ opponent === 'online'
 							? creating
-								? 'Creating room…'
-								: 'Create room'
-							: 'Start game' }
+								? t( 'actions.creatingRoom' )
+								: t( 'actions.createRoom' )
+							: t( 'actions.startGame' ) }
 					</Button>
 				</div>
 				{ createError && (
@@ -417,10 +428,10 @@ export const StartScreen = () => {
 						htmlFor="join-code"
 						className="text-xs font-medium uppercase tracking-wide text-muted"
 					>
-						Room code
+						{ t( 'join.label' ) }
 					</label>
 					<p className="text-sm text-muted">
-						Got a code from a friend? Enter it to join their game.
+						{ t( 'join.description' ) }
 					</p>
 					<div className="flex gap-2">
 						<input
@@ -437,7 +448,7 @@ export const StartScreen = () => {
 							className="min-h-11"
 							disabled={ ! joinCode.trim() }
 						>
-							Join
+							{ t( 'actions.join' ) }
 						</Button>
 					</div>
 				</form>

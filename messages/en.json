@@ -1,0 +1,102 @@
+{
+  "common": {
+    "hello": "Hello"
+  },
+  "StartScreen": {
+    "title": "Roll the dice.",
+    "subtitle": "Pick a game, set up the table, and play on one screen with a friend.",
+    "gameLabel": "Game",
+    "variants": {
+      "backgammon": {
+        "title": "Backgammon",
+        "blurb": "The classic race with hitting, the doubling cube and gammons."
+      },
+      "triktrak": {
+        "title": "Triktrak",
+        "blurb": "The Dutch game: enter all fifteen checkers, doubles roll again."
+      }
+    },
+    "comingSoon": "Coming soon",
+    "opponentLabel": "Opponent",
+    "opponents": {
+      "local": "Local",
+      "ai": "Computer",
+      "online": "Online"
+    },
+    "onlineNotSetUpHint": "Not set up yet",
+    "onlineNotSetUpNotice": "Online play is not set up yet.",
+    "lightPlayer": "Light player",
+    "darkPlayer": "Dark player",
+    "defaultLightName": "Light",
+    "defaultDarkName": "Dark",
+    "computerName": "Computer ({difficulty})",
+    "difficultyLabel": "Difficulty",
+    "difficulties": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "onlineHint": "You play Light. Create the room, then send the link to your friend, who plays Dark.",
+    "aiHint": "You play Light; the computer plays Dark.",
+    "matchLengthLabel": "Match length",
+    "lengths": {
+      "1": "1 point",
+      "3": "3 points",
+      "5": "5 points",
+      "7": "7 points"
+    },
+    "doublingCube": "Doubling cube",
+    "triktrakRules": {
+      "legend": "Triktrak rules",
+      "bonusRollsLabel": "Bonus rolls per turn",
+      "rerolls": {
+        "unlimited": "Unlimited",
+        "1": "Once",
+        "2": "Twice"
+      },
+      "perPointLabel": "Checkers per point",
+      "perPoint": {
+        "none": "No limit",
+        "5": "5",
+        "3": "3"
+      },
+      "onlyIfCompleted": "Bonus roll only when all dice were played",
+      "enterOnDoubles": "Enter only on doubles",
+      "finalTurn": "Final turn for the second player"
+    },
+    "actions": {
+      "creatingRoom": "Creating room…",
+      "createRoom": "Create room",
+      "startGame": "Start game",
+      "join": "Join"
+    },
+    "errors": {
+      "createRoomFailed": "We could not create the room. Please check your connection and try again."
+    },
+    "join": {
+      "label": "Room code",
+      "description": "Got a code from a friend? Enter it to join their game."
+    }
+  },
+  "AppShell": {
+		"newGame": "New game",
+		"theme": {
+			"system": "Theme: system",
+			"light": "Theme: light",
+			"dark": "Theme: dark"
+		},
+		"variants": {
+			"backgammon": "Backgammon",
+			"triktrak": "Triktrak"
+		},
+		"switchLocale": "FA",
+    "about": {
+			"button": "About",
+			"label": "About the creator",
+			"title": "About the Creator",
+			"subtitle": "Built with Next.js, TypeScript, and Tailwind CSS.",
+			"description": "Crafted with care to bring classic Backgammon and Dutch Triktrak together in a clean, responsive web experience with full English and Persian support.",
+			"close": "Close"
+		}
+	}
+}

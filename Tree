@@ -1,0 +1,247 @@
+
+```
+react-backgammon
+├─ .env.example
+├─ .mcp.json
+├─ .nvmrc
+├─ .prettierignore
+├─ .prettierrc.cjs
+├─ AGENTS.md
+├─ README.md
+├─ SanityCheck.todo
+├─ Tree
+├─ docs
+│  └─ superpowers
+│     ├─ plans
+│     │  └─ 2026-11-07-platform-plan.md
+│     └─ specs
+│        └─ 2026-11-07-platform-design.md
+├─ e2e
+│  ├─ online.spec.ts
+│  └─ smoke.spec.ts
+├─ eslint.config.js
+├─ messages
+│  ├─ en.json
+│  └─ fa.json
+├─ next.config.ts
+├─ package.json
+├─ playwright.config.ts
+├─ pnpm-lock.yaml
+├─ pnpm-workspace.yaml
+├─ postcss.config.mjs
+├─ src
+│  ├─ ai
+│  │  ├─ bot.ts
+│  │  ├─ client.ts
+│  │  ├─ features
+│  │  │  ├─ backgammon.ts
+│  │  │  └─ triktrak.ts
+│  │  ├─ levels.ts
+│  │  ├─ local.ts
+│  │  ├─ port.ts
+│  │  ├─ search.ts
+│  │  ├─ shots.ts
+│  │  ├─ types.ts
+│  │  └─ worker.ts
+│  ├─ app
+│  │  ├─ [locale]
+│  │  │  ├─ game
+│  │  │  │  └─ page.tsx
+│  │  │  ├─ layout.tsx
+│  │  │  ├─ page.tsx
+│  │  │  └─ room
+│  │  │     └─ [code]
+│  │  │        └─ page.tsx
+│  │  ├─ actions
+│  │  │  ├─ moves.ts
+│  │  │  └─ rooms.ts
+│  │  └─ providers.tsx
+│  ├─ components
+│  │  ├─ ActionBar.tsx
+│  │  ├─ AppShell.tsx
+│  │  ├─ Board.tsx
+│  │  ├─ CubeDialog.tsx
+│  │  ├─ DiceTray.tsx
+│  │  ├─ Die.tsx
+│  │  ├─ Game.tsx
+│  │  ├─ GameOverDialog.tsx
+│  │  ├─ JoinRoom.tsx
+│  │  ├─ PlayerCard.tsx
+│  │  ├─ RoomLobby.tsx
+│  │  ├─ RoomScreen.tsx
+│  │  ├─ StartScreen.tsx
+│  │  ├─ Toast.tsx
+│  │  ├─ board
+│  │  │  ├─ BoardSvg.tsx
+│  │  │  └─ useBoardInteraction.ts
+│  │  └─ primitives
+│  │     ├─ Button.tsx
+│  │     ├─ Dialog.tsx
+│  │     ├─ Segmented.tsx
+│  │     └─ Switch.tsx
+│  ├─ data
+│  │  ├─ checkers-end.json
+│  │  ├─ checkers-ending.json
+│  │  ├─ checkers-start.json
+│  │  ├─ createStore.ts
+│  │  ├─ gameSlice.ts
+│  │  ├─ intents.ts
+│  │  ├─ netSlice.ts
+│  │  ├─ selectors.ts
+│  │  ├─ sessionSlice.ts
+│  │  ├─ store.ts
+│  │  └─ uiSlice.ts
+│  ├─ engine
+│  │  ├─ RulesEngine.ts
+│  │  ├─ backgammon
+│  │  │  ├─ bearOff.ts
+│  │  │  ├─ index.ts
+│  │  │  ├─ movement.ts
+│  │  │  ├─ pips.ts
+│  │  │  ├─ result.ts
+│  │  │  └─ turns.ts
+│  │  ├─ common.ts
+│  │  ├─ constants.ts
+│  │  ├─ errors.ts
+│  │  ├─ game.ts
+│  │  ├─ index.ts
+│  │  ├─ ordered.ts
+│  │  ├─ triktrak
+│  │  │  ├─ index.ts
+│  │  │  ├─ quarters.ts
+│  │  │  └─ rolls.ts
+│  │  └─ types.ts
+│  ├─ i18n
+│  │  ├─ config.ts
+│  │  ├─ navigation.ts
+│  │  ├─ request.ts
+│  │  └─ routing.ts
+│  ├─ lib
+│  │  └─ supabase
+│  │     ├─ browser.ts
+│  │     ├─ env.ts
+│  │     └─ server.ts
+│  ├─ net
+│  │  ├─ appRoom.ts
+│  │  ├─ config.ts
+│  │  ├─ onlineDriver.ts
+│  │  ├─ onlineGame.ts
+│  │  ├─ protocol.ts
+│  │  ├─ session.ts
+│  │  ├─ supabaseTransport.ts
+│  │  ├─ sync.ts
+│  │  ├─ transport.ts
+│  │  └─ useRoom.ts
+│  ├─ proxy.ts
+│  ├─ runtime
+│  │  ├─ rng.ts
+│  │  └─ turnDriver.ts
+│  ├─ server
+│  │  ├─ codes.ts
+│  │  ├─ db.ts
+│  │  ├─ dice.ts
+│  │  ├─ errors.ts
+│  │  ├─ moves.ts
+│  │  ├─ result.ts
+│  │  ├─ rooms.ts
+│  │  └─ supabaseDb.ts
+│  ├─ styles
+│  │  └─ globals.css
+│  ├─ tests
+│  │  ├─ ai
+│  │  │  ├─ bot.test.ts
+│  │  │  ├─ evaluate.test.ts
+│  │  │  ├─ search.test.ts
+│  │  │  ├─ shots.test.ts
+│  │  │  └─ triktrak.test.ts
+│  │  ├─ components
+│  │  │  ├─ ActionBar.test.tsx
+│  │  │  ├─ AppShell.test.tsx
+│  │  │  ├─ BoardDrag.test.tsx
+│  │  │  ├─ BoardOverlay.test.tsx
+│  │  │  ├─ BoardSvg.test.tsx
+│  │  │  ├─ BoardTall.test.tsx
+│  │  │  ├─ BoardTopChecker.test.tsx
+│  │  │  ├─ DiceAndCards.test.tsx
+│  │  │  ├─ OnlineBits.test.tsx
+│  │  │  ├─ OnlineConfig.test.tsx
+│  │  │  ├─ PhoneGame.test.tsx
+│  │  │  ├─ RoomRematch.test.tsx
+│  │  │  ├─ RoomScreen.test.tsx
+│  │  │  ├─ StartScreen.test.tsx
+│  │  │  ├─ Toast.test.tsx
+│  │  │  └─ primitives.test.tsx
+│  │  ├─ data
+│  │  │  ├─ gameSlice.test.ts
+│  │  │  ├─ netSlice.test.ts
+│  │  │  ├─ selectors.test.ts
+│  │  │  └─ sessionSlice.test.ts
+│  │  ├─ engine
+│  │  │  ├─ backgammon.test.ts
+│  │  │  ├─ bearOff.test.ts
+│  │  │  ├─ fixtures.ts
+│  │  │  ├─ game.test.ts
+│  │  │  ├─ movement.test.ts
+│  │  │  ├─ pips.test.ts
+│  │  │  ├─ properties.test.ts
+│  │  │  ├─ result.test.ts
+│  │  │  ├─ review-fixes.test.ts
+│  │  │  ├─ triktrak.test.ts
+│  │  │  └─ turns.test.ts
+│  │  ├─ net
+│  │  │  ├─ fakeNetwork.ts
+│  │  │  ├─ onlineGame.test.ts
+│  │  │  ├─ resilience.test.ts
+│  │  │  ├─ session.test.ts
+│  │  │  ├─ supabaseTransport.test.ts
+│  │  │  └─ sync.test.ts
+│  │  ├─ runtime
+│  │  │  ├─ aiDriver.test.ts
+│  │  │  ├─ aiFallback.test.ts
+│  │  │  └─ turnDriver.test.ts
+│  │  ├─ server
+│  │  │  ├─ localStack.ts
+│  │  │  ├─ memoryDb.ts
+│  │  │  ├─ moves.test.ts
+│  │  │  ├─ rematch.test.ts
+│  │  │  ├─ result.test.ts
+│  │  │  ├─ rooms.test.ts
+│  │  │  └─ supabaseDb.test.ts
+│  │  ├─ setup.ts
+│  │  ├─ styles
+│  │  │  └─ contrast.test.ts
+│  │  └─ ui
+│  │     ├─ boardGeometry.test.ts
+│  │     └─ moveInput.test.ts
+│  ├─ types
+│  │  ├─ MessageType.ts
+│  │  ├─ NoticeStatusType.ts
+│  │  ├─ NoticeType.ts
+│  │  ├─ PlayerType.ts
+│  │  └─ index.ts
+│  └─ ui
+│     ├─ boardGeometry.ts
+│     ├─ moveInput.ts
+│     ├─ useBoxSize.ts
+│     ├─ useMediaQuery.ts
+│     └─ variantName.ts
+├─ supabase
+│  ├─ .branches
+│  │  └─ _current_branch
+│  ├─ .temp
+│  │  ├─ cli-latest
+│  │  └─ start-secrets
+│  │     └─ supabase_edge_runtime_react-backgammon
+│  │        └─ env
+│  │           └─ docker.env
+│  ├─ config.toml
+│  ├─ migrations
+│  │  └─ 0001_rooms.sql
+│  ├─ snippets
+│  └─ tests
+│     └─ rls.sql
+├─ tsconfig.json
+├─ vercel.json
+└─ vitest.config.ts
+
+```
